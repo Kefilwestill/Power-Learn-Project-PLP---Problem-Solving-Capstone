@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MzansiConnect - South African SME Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #C85A3A;
+            --primary-light: #E8B4A0;
+            --primary-dark: #8B3A1F;
+            --secondary: #2D5F4F;
+            --accent: #D4A574;
+            --bg-light: #F5F1ED;
+            --bg-dark: #1A1A1A;
+            --text-dark: #2C2C2C;
+            --text-light: #F5F1ED;
+            --border-color: #E0D5CC;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --error: #F44336;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ========== PREMIUM SVG ICONS ========== */
+        .icon {
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .icon-lg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .icon-xl {
+            width: 64px;
+            height: 64px;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ========== GLASSMORPHIC COMPONENTS ========== */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(200, 90, 58, 0.1);
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(200, 90, 58, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #1f4038;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            background: linear-gradient(135deg, rgba(200, 90, 58, 0.1), rgba(45, 95, 79, 0.1));
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ========== SEARCH BAR ========== */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 32px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ========== GRID LAYOUTS ========== */
+        .grid {
+            display: grid;
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* ========== SECTIONS ========== */
+        .section {
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 48px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        /* ========== PROVIDER CARDS ========== */
+        .provider-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .provider-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+        }
+
+        .provider-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .provider-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .provider-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .provider-info p {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .provider-body {
+            padding: 24px;
+        }
+
+        .provider-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .provider-footer {
+            display: flex;
+            gap: 12px;
+            padding: 16px 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .provider-footer button {
+            flex: 1;
+        }
+
+        /* ========== CATEGORY GRID ========== */
+        .category-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(200, 90, 58, 0.2);
+            border-color: var(--primary);
+        }
+
+        .category-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, rgba(200, 90, 58, 0.1), rgba(45, 95, 79, 0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .category-card p {
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* ========== PRICING CARDS ========== */
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            box-shadow: 0 12px 40px rgba(200, 90, 58, 0.2);
+            transform: scale(1.05);
+        }
+
+        .pricing-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .pricing-card .price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .pricing-card li {
+            padding: 8px 0;
+            font-size: 13px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ========== MODALS ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        /* ========== FORMS ========== */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(200, 90, 58, 0.1);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: linear-gradient(135deg, var(--bg-dark), rgba(45, 95, 79, 0.3));
+            color: var(--text-light);
+            padding: 60px 20px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-section a {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ========== TOAST NOTIFICATIONS ========== */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideInRight 0.3s ease;
+            z-index: 2000;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .modal-content {
+                width: 95%;
+            }
+        }
+
+        /* ========== UTILITY CLASSES ========== */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mt-40 {
+            margin-top: 40px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .mb-40 {
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"></path>
+                </svg>
+                MzansiConnect
+            </a>
+            <div class="nav-links">
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('marketplace')">Marketplace</a>
+                <a onclick="showPage('post-job')">Post Job</a>
+                <a onclick="showPage('register')">Register</a>
+                <a onclick="showPage('investors')">For Investors</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Connect with Local Talent</h1>
+                <p>Direct marketplace connecting South African businesses with verified service providers. No middlemen, no commissions.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showPage('marketplace')">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        Browse Services
+                    </button>
+                    <button class="btn btn-outline" onclick="showPage('register')">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        List Your Business
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="section" style="background: rgba(200, 90, 58, 0.05); padding: 40px 20px;">
+            <div class="grid grid-3">
+                <div class="text-center">
+                    <div style="font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">2.8M+</div>
+                    <div style="color: #666;">SMEs in South Africa</div>
+                </div>
+                <div class="text-center">
+                    <div style="font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">R500B+</div>
+                    <div style="color: #666;">Annual SME Revenue</div>
+                </div>
+                <div class="text-center">
+                    <div style="font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 8px;">30%</div>
+                    <div style="color: #666;">Lost to Intermediaries</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="section">
+            <h2 class="section-title">Browse by Category</h2>
+            <div class="grid grid-4">
+                <div class="category-card" onclick="filterCategory('home-services')">
+                    <div class="category-icon">
+                        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Home Services</h3>
+                    <p>Plumbing, electrical, cleaning</p>
+                </div>
+                <div class="category-card" onclick="filterCategory('beauty')">
+                    <div class="category-icon">
+                        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path>
+                            <path d="M12 6v12M6 12h12"></path>
+                        </svg>
+                    </div>
+                    <h3>Beauty & Wellness</h3>
+                    <p>Hair, nails, massage</p>
+                </div>
+                <div class="category-card" onclick="filterCategory('tutoring')">
+                    <div class="category-icon">
+                        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                    <h3>Education</h3>
+                    <p>Tutoring, training, coaching</p>
+                </div>
+                <div class="category-card" onclick="filterCategory('catering')">
+                    <div class="category-icon">
+                        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M6 9l6-6 6 6"></path>
+                            <path d="M9 9v10a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V9"></path>
+                            <line x1="9" y1="14" x2="15" y2="14"></line>
+                        </svg>
+                    </div>
+                    <h3>Catering</h3>
+                    <p>Food, events, catering</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PROVIDERS -->
+        <section class="section" style="background: rgba(45, 95, 79, 0.05);">
+            <h2 class="section-title">Featured Providers</h2>
+            <div class="grid grid-3" id="featured-providers"></div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="section">
+            <h2 class="section-title">How It Works</h2>
+            <div class="grid grid-3">
+                <div class="glass-card text-center">
+                    <div class="category-icon">
+                        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                    </div>
+                    <h3 style="margin: 16px 0 8px;">1. Search</h3>
+                    <p>Find verified service providers in your area</p>
+                </div>
+                <div class="glass-card text-center">
+                    <div class="category-icon">
+                        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 style="margin: 16px 0 8px;">2. Connect</h3>
+                    <p>Message directly via WhatsApp</p>
+                </div>
+                <div class="glass-card text-center">
+                    <div class="category-icon">
+                        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <h3 style="margin: 16px 0 8px;">3. Done</h3>
+                    <p>Complete transaction with confidence</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING -->
+        <section class="section" style="background: rgba(200, 90, 58, 0.05);">
+            <h2 class="section-title">Pricing Plans</h2>
+            <div class="grid grid-3">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <div class="price">R0</div>
+                    <ul>
+                        <li>✓ Basic listing</li>
+                        <li>✓ Up to 5 services</li>
+                        <li>✓ WhatsApp messaging</li>
+                        <li>✗ Lead notifications</li>
+                        <li>✗ Analytics</li>
+                    </ul>
+                    <button class="btn btn-outline">Get Started</button>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Premium</h3>
+                    <div class="price">R99<span style="font-size: 16px;">/mo</span></div>
+                    <ul>
+                        <li>✓ Premium listing</li>
+                        <li>✓ Unlimited services</li>
+                        <li>✓ Lead notifications</li>
+                        <li>✓ Analytics dashboard</li>
+                        <li>✓ Priority support</li>
+                    </ul>
+                    <button class="btn btn-primary">Subscribe Now</button>
+                </div>
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price">Custom</div>
+                    <ul>
+                        <li>✓ All Premium features</li>
+                        <li>✓ API access</li>
+                        <li>✓ Dedicated manager</li>
+                        <li>✓ Custom branding</li>
+                        <li>✓ White-label option</li>
+                    </ul>
+                    <button class="btn btn-secondary">Contact Sales</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- MARKETPLACE PAGE -->
+    <div id="marketplace-page" class="page" style="display: none;">
+        <section class="section">
+            <h2 class="section-title">Find Services</h2>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" id="search-input" placeholder="Search by service or provider name...">
+                <select class="glass-input" id="category-filter" style="flex: 0.5;">
+                    <option value="">All Categories</option>
+                    <option value="home-services">Home Services</option>
+                    <option value="beauty">Beauty & Wellness</option>
+                    <option value="tutoring">Education</option>
+                    <option value="catering">Catering</option>
+                </select>
+                <select class="glass-input" id="province-filter" style="flex: 0.5;">
+                    <option value="">All Provinces</option>
+                    <option value="gauteng">Gauteng</option>
+                    <option value="western-cape">Western Cape</option>
+                    <option value="kwazulu-natal">KwaZulu-Natal</option>
+                    <option value="limpopo">Limpopo</option>
+                </select>
+            </div>
+
+            <div class="grid grid-3" id="providers-grid"></div>
+        </section>
+    </div>
+
+    <!-- POST JOB PAGE -->
+    <div id="post-job-page" class="page" style="display: none;">
+        <section class="section">
+            <div style="max-width: 600px; margin: 0 auto;">
+                <h2 class="section-title">Post a Job</h2>
+                <div class="glass-card">
+                    <form id="job-form" onsubmit="submitJob(event)">
+                        <div class="form-group">
+                            <label>Job Title</label>
+                            <input type="text" required placeholder="e.g., Plumbing repair needed">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select required>
+                                <option value="">Select category</option>
+                                <option value="home-services">Home Services</option>
+                                <option value="beauty">Beauty & Wellness</option>
+                                <option value="tutoring">Education</option>
+                                <option value="catering">Catering</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea required placeholder="Describe what you need..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Urgency</label>
+                            <select required>
+                                <option value="low">Low - Within 1 week</option>
+                                <option value="medium">Medium - Within 3 days</option>
+                                <option value="high">High - Within 24 hours</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Budget (R)</label>
+                            <input type="number" required placeholder="e.g., 500">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M5 12h14"></path>
+                            </svg>
+                            Post Job
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- REGISTER PAGE -->
+    <div id="register-page" class="page" style="display: none;">
+        <section class="section">
+            <div style="max-width: 600px; margin: 0 auto;">
+                <h2 class="section-title">List Your Business</h2>
+                <div class="glass-card">
+                    <form id="register-form" onsubmit="submitRegistration(event)">
+                        <div class="form-group">
+                            <label>Business Name</label>
+                            <input type="text" required placeholder="Your business name">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select required>
+                                <option value="">Select category</option>
+                                <option value="home-services">Home Services</option>
+                                <option value="beauty">Beauty & Wellness</option>
+                                <option value="tutoring">Education</option>
+                                <option value="catering">Catering</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Province</label>
+                            <select required>
+                                <option value="">Select province</option>
+                                <option value="gauteng">Gauteng</option>
+                                <option value="western-cape">Western Cape</option>
+                                <option value="kwazulu-natal">KwaZulu-Natal</option>
+                                <option value="limpopo">Limpopo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>WhatsApp Number</label>
+                            <input type="tel" required placeholder="+27 XX XXX XXXX">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea required placeholder="Tell us about your business..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" required>
+                                I agree to the terms and POPIA compliance
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M5 12h14"></path>
+                            </svg>
+                            Register Business
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- INVESTORS PAGE -->
+    <div id="investors-page" class="page" style="display: none;">
+        <section class="section">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <h2 class="section-title">Investment Opportunity</h2>
+                
+                <div class="glass-card mb-40">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">Problem Statement</h3>
+                    <p style="margin-bottom: 12px;">South Africa's 2.8M SMEs lose an estimated 20-30% of revenue to intermediaries, logistics costs, and inefficient distribution channels. Service providers struggle to reach customers directly, while customers overpay for basic services.</p>
+                    <p><strong>Market Size:</strong> R500B+ annual SME revenue | <strong>Addressable Market:</strong> R100B+ (20% of SME spend on services)</p>
+                </div>
+
+                <div class="glass-card mb-40">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">Solution</h3>
+                    <p>MzansiConnect is a WhatsApp-first marketplace that connects local businesses directly with customers, eliminating intermediaries and reducing transaction costs by 50%.</p>
+                    <ul style="margin-top: 16px; margin-left: 20px;">
+                        <li>✓ Direct provider-to-customer connections</li>
+                        <li>✓ Zero commission on direct transactions</li>
+                        <li>✓ WhatsApp-native for low data usage</li>
+                        <li>✓ POPIA-compliant privacy protection</li>
+                        <li>✓ Mobile-first design for 80% mobile users</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card mb-40">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">Revenue Model</h3>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; font-weight: 600;">Freemium Listings</td>
+                            <td style="padding: 12px;">Free basic profile</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; font-weight: 600;">Premium Subscription</td>
+                            <td style="padding: 12px;">R99/month (unlimited listings, analytics, priority support)</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; font-weight: 600;">Pay-Per-Lead</td>
+                            <td style="padding: 12px;">R10-R20 per qualified lead (customer pays to post job)</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; font-weight: 600;">Transaction Commission</td>
+                            <td style="padding: 12px;">2-3% on optional in-app payments (Phase 2)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="glass-card">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">12-Month Financial Projection</h3>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                        <tr style="background: rgba(200, 90, 58, 0.05); border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px; font-weight: 600;">Month</td>
+                            <td style="padding: 12px; text-align: right; font-weight: 600;">Providers</td>
+                            <td style="padding: 12px; text-align: right; font-weight: 600;">Premium Subs</td>
+                            <td style="padding: 12px; text-align: right; font-weight: 600;">Lead Revenue</td>
+                            <td style="padding: 12px; text-align: right; font-weight: 600;">Total Revenue</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px;">Month 1</td>
+                            <td style="padding: 12px; text-align: right;">500</td>
+                            <td style="padding: 12px; text-align: right;">R25K</td>
+                            <td style="padding: 12px; text-align: right;">R15K</td>
+                            <td style="padding: 12px; text-align: right;">R40K</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px;">Month 3</td>
+                            <td style="padding: 12px; text-align: right;">2,500</td>
+                            <td style="padding: 12px; text-align: right;">R150K</td>
+                            <td style="padding: 12px; text-align: right;">R120K</td>
+                            <td style="padding: 12px; text-align: right;">R270K</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px;">Month 6</td>
+                            <td style="padding: 12px; text-align: right;">8,000</td>
+                            <td style="padding: 12px; text-align: right;">R600K</td>
+                            <td style="padding: 12px; text-align: right;">R800K</td>
+                            <td style="padding: 12px; text-align: right;">R1.4M</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);">
+                            <td style="padding: 12px;">Month 9</td>
+                            <td style="padding: 12px; text-align: right;">15,000</td>
+                            <td style="padding: 12px; text-align: right;">R1.2M</td>
+                            <td style="padding: 12px; text-align: right;">R2M</td>
+                            <td style="padding: 12px; text-align: right;">R3.2M</td>
+                        </tr>
+                        <tr style="background: rgba(200, 90, 58, 0.05);">
+                            <td style="padding: 12px; font-weight: 600;">Month 12</td>
+                            <td style="padding: 12px; text-align: right; font-weight: 600;">25,000</td>
+                            <td style="padding: 12px; text-align: right; font-weight: 600;">R2.5M</td>
+                            <td style="padding: 12px; text-align: right; font-weight: 600;">R6M</td>
+                            <td style="padding: 12px; text-align: right; font-weight: 600;">R8.5M</td>
+                        </tr>
+                    </table>
+                    <p style="margin-top: 16px; font-size: 13px; color: #666;"><strong>Year 1 Projection:</strong> R60M-R120M cumulative revenue | <strong>Gross Margin:</strong> 85%+ | <strong>Breakeven:</strong> Month 8</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PROVIDER MODAL -->
+    <div id="provider-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-provider-name"></h2>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About</h3>
+                <a href="#">About MzansiConnect</a>
+                <a href="#">Our Mission</a>
+                <a href="#">Blog</a>
+                <a href="#">Careers</a>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="#">Help Center</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Report Issue</a>
+                <a href="#">Feedback</a>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">POPIA Notice</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 MzansiConnect. All rights reserved. Made in South Africa.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample Provider Data
+        const providers = [
+            {
+                id: 1,
+                name: "Thabo's Plumbing",
+                category: "home-services",
+                province: "gauteng",
+                rating: 4.8,
+                reviews: 156,
+                price: "R150-300",
+                description: "Professional plumbing services with 15 years experience. Emergency repairs available 24/7.",
+                whatsapp: "+27 82 123 4567",
+                services: ["Leak repairs", "Installation", "Maintenance", "Emergency service"]
+            },
+            {
+                id: 2,
+                name: "Beauty by Nomsa",
+                category: "beauty",
+                province: "western-cape",
+                rating: 4.9,
+                reviews: 203,
+                price: "R80-250",
+                description: "Premium beauty services including hair, nails, and spa treatments.",
+                whatsapp: "+27 83 456 7890",
+                services: ["Hair styling", "Manicure", "Pedicure", "Massage"]
+            },
+            {
+                id: 3,
+                name: "Mr. Mthembu Tutoring",
+                category: "tutoring",
+                province: "kwazulu-natal",
+                rating: 4.7,
+                reviews: 89,
+                price: "R200-400",
+                description: "Expert tutor specializing in Mathematics and Physics for grades 10-12.",
+                whatsapp: "+27 84 789 0123",
+                services: ["Mathematics", "Physics", "Chemistry", "Test prep"]
+            },
+            {
+                id: 4,
+                name: "Zama's Catering",
+                category: "catering",
+                province: "gauteng",
+                rating: 4.6,
+                reviews: 142,
+                price: "R250-500",
+                description: "Traditional and contemporary catering for all occasions.",
+                whatsapp: "+27 85 012 3456",
+                services: ["Events", "Weddings", "Corporate", "Delivery"]
+            }
+        ];
+
+        // Page Navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => page.style.display = 'none');
+            const page = document.getElementById(pageName + '-page');
+            if (page) page.style.display = 'block';
+            window.scrollTo(0, 0);
+            
+            if (pageName === 'home') {
+                loadFeaturedProviders();
+            } else if (pageName === 'marketplace') {
+                loadProviders();
+            }
+        }
+
+        // Load Featured Providers
+        function loadFeaturedProviders() {
+            const container = document.getElementById('featured-providers');
+            container.innerHTML = providers.slice(0, 3).map(p => createProviderCard(p)).join('');
+        }
+
+        // Load All Providers
+        function loadProviders() {
+            const container = document.getElementById('providers-grid');
+            const searchTerm = document.getElementById('search-input')?.value.toLowerCase() || '';
+            const category = document.getElementById('category-filter')?.value || '';
+            const province = document.getElementById('province-filter')?.value || '';
+
+            let filtered = providers.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(searchTerm) || 
+                                    p.description.toLowerCase().includes(searchTerm);
+                const matchesCategory = !category || p.category === category;
+                const matchesProvince = !province || p.province === province;
+                return matchesSearch && matchesCategory && matchesProvince;
+            });
+
+            container.innerHTML = filtered.map(p => createProviderCard(p)).join('');
+        }
+
+        // Create Provider Card HTML
+        function createProviderCard(provider) {
+            return `
+                <div class="provider-card" onclick="openProviderModal(${provider.id})">
+                    <div class="provider-header">
+                        <div class="provider-avatar">${provider.name.charAt(0)}</div>
+                        <div class="provider-info">
+                            <h3>${provider.name}</h3>
+                            <p>${provider.category.replace('-', ' ')}</p>
+                        </div>
+                    </div>
+                    <div class="provider-body">
+                        <div class="provider-stats">
+                            <div class="stat">
+                                <div class="stat-value">${provider.rating}</div>
+                                <div class="stat-label">Rating</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${provider.reviews}</div>
+                                <div class="stat-label">Reviews</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${provider.price}</div>
+                                <div class="stat-label">Price</div>
+                            </div>
+                        </div>
+                        <p style="font-size: 13px; color: #666; line-height: 1.5;">${provider.description}</p>
+                    </div>
+                    <div class="provider-footer">
+                        <button class="btn btn-primary btn-small" onclick="event.stopPropagation(); contactProvider('${provider.whatsapp}')">
+                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-5.031 1.378c-3.055 2.116-4.797 5.864-3.956 9.466.52 2.3 1.603 4.408 3.172 6.08 3.142 3.071 7.416 4.767 11.871 4.767H12c4.63 0 8.897-1.701 12.054-4.869 3.627-3.435 5.130-8.711 4.122-13.88-.584-2.957-1.45-5.038-2.585-6.322-1.56-1.75-3.112-2.914-5.027-3.736-3.657-1.516-7.571-.342-10.616 3.516z"/>
+                            </svg>
+                            WhatsApp
+                        </button>
+                        <button class="btn btn-outline btn-small" onclick="event.stopPropagation(); openProviderModal(${provider.id})">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14M5 12h14"></path>
+                            </svg>
+                            Details
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Modal Functions
+        function openProviderModal(providerId) {
+            const provider = providers.find(p => p.id === providerId);
+            if (!provider) return;
+
+            document.getElementById('modal-provider-name').textContent = provider.name;
+            document.getElementById('modal-body').innerHTML = `
+                <div style="margin-bottom: 24px;">
+                    <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 24px;">
+                        <div class="provider-avatar" style="width: 80px; height: 80px;">${provider.name.charAt(0)}</div>
+                        <div>
+                            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">${provider.name}</h3>
+                            <p style="color: #666; margin-bottom: 8px;">${provider.category.replace('-', ' ')}</p>
+                            <div style="display: flex; gap: 16px;">
+                                <div>
+                                    <div style="font-weight: 700; color: var(--primary);">${provider.rating}</div>
+                                    <div style="font-size: 12px; color: #999;">Rating</div>
+                                </div>
+                                <div>
+                                    <div style="font-weight: 700; color: var(--primary);">${provider.reviews}</div>
+                                    <div style="font-size: 12px; color: #999;">Reviews</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="font-weight: 600; margin-bottom: 8px;">About</h4>
+                        <p style="color: #666;">${provider.description}</p>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="font-weight: 600; margin-bottom: 8px;">Services</h4>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            ${provider.services.map(s => `<span style="background: rgba(200, 90, 58, 0.1); padding: 6px 12px; border-radius: 8px; font-size: 12px;">${s}</span>`).join('')}
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="font-weight: 600; margin-bottom: 8px;">Pricing</h4>
+                        <p style="font-size: 18px; font-weight: 700; color: var(--primary);">${provider.price}</p>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="font-weight: 600; margin-bottom: 8px;">Contact</h4>
+                        <p style="color: #666;">${provider.whatsapp}</p>
+                    </div>
+
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-primary" style="flex: 1;" onclick="contactProvider('${provider.whatsapp}')">
+                            <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-5.031 1.378c-3.055 2.116-4.797 5.864-3.956 9.466.52 2.3 1.603 4.408 3.172 6.08 3.142 3.071 7.416 4.767 11.871 4.767H12c4.63 0 8.897-1.701 12.054-4.869 3.627-3.435 5.130-8.711 4.122-13.88-.584-2.957-1.45-5.038-2.585-6.322-1.56-1.75-3.112-2.914-5.027-3.736-3.657-1.516-7.571-.342-10.616 3.516z"/>
+                            </svg>
+                            Message on WhatsApp
+                        </button>
+                        <button class="btn btn-outline" style="flex: 1;" onclick="closeModal()">Close</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('provider-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('provider-modal').classList.remove('active');
+        }
+
+        function contactProvider(whatsapp) {
+            window.open(`https://wa.me/${whatsapp.replace(/\D/g, '')}?text=Hi, I'm interested in your services.`, '_blank');
+        }
+
+        function filterCategory(category) {
+            showPage('marketplace');
+            setTimeout(() => {
+                document.getElementById('category-filter').value = category;
+                loadProviders();
+            }, 100);
+        }
+
+        // Form Submissions
+        function submitJob(event) {
+            event.preventDefault();
+            showToast('Job posted successfully! Providers will contact you soon.', 'success');
+            document.getElementById('job-form').reset();
+            setTimeout(() => showPage('home'), 1500);
+        }
+
+        function submitRegistration(event) {
+            event.preventDefault();
+            showToast('Business registered! Check your email for next steps.', 'success');
+            document.getElementById('register-form').reset();
+            setTimeout(() => showPage('home'), 1500);
+        }
+
+        // Toast Notifications
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+            
+            const searchInput = document.getElementById('search-input');
+            const categoryFilter = document.getElementById('category-filter');
+            const provinceFilter = document.getElementById('province-filter');
+
+            if (searchInput) searchInput.addEventListener('input', loadProviders);
+            if (categoryFilter) categoryFilter.addEventListener('change', loadProviders);
+            if (provinceFilter) provinceFilter.addEventListener('change', loadProviders);
+        });
+
+        // Close modal on background click
+        document.getElementById('provider-modal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'provider-modal') closeModal();
+        });
+    </script>
+</body>
+</html>
